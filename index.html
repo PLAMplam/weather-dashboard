@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Forecast Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js สำหรับวาดกราฟ -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts (Prompt) -->
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="glass-card">
+    <!-- Header / Search -->
+    <div class="search-bar">
+      <span class="app-title">Weather Forecast</span>
+      <div class="input-group">
+        <input type="text" id="cityInput" placeholder="พิมพ์ชื่อเมือง (เช่น Bangkok, Tokyo)" value="Bangkok">
+        <button id="searchBtn">ค้นหา</button>
+      </div>
+    </div>
+
+    <!-- Hero Section / City Display -->
+    <div class="hero-section">
+      <div class="city-name" id="cityName">กรุงเทพมหานคร, TH</div>
+      <div class="weather-desc" id="weatherDesc">ฝนเบา ๆ</div>
+      <div class="temp-main">
+        <span id="mainTemp">31</span>°C
+      </div>
+    </div>
+
+    <!-- Details & Chart Grid -->
+    <div class="info-grid">
+      <!-- Humidity & Wind -->
+      <div class="detail-box">
+        <div class="detail-item">
+          <span class="label">💧 ความชื้น</span>
+          <span class="value" id="humidityVal">67%</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">💨 ความเร็วลม</span>
+          <span class="value" id="windVal">10.0 km/h</span>
+        </div>
+      </div>
+
+      <!-- Chart Box -->
+      <div class="chart-box">
+        <div class="chart-title">แนวโน้มอุณหภูมิ (24 ชั่วโมงข้างหน้า)</div>
+        <canvas id="tempChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
